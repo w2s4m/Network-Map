@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Network Map — خريطة الشبكة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">🗺️</span>
+    <div>
+      <div class="brand-name">Network Map</div>
+      <div class="brand-sub">مصمّم خرائط الشبكات — اسحب ووصّل</div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button id="btnExample" class="tool-btn" title="تحميل مثال جاهز">📐 مثال جاهز</button>
+    <button id="btnRename" class="tool-btn" title="إعادة تسمية العنصر المحدد">✏️ تسمية</button>
+    <button id="btnDelete" class="tool-btn danger" title="حذف العنصر المحدد">🗑️ حذف</button>
+    <button id="btnClear" class="tool-btn danger" title="مسح اللوحة بالكامل">🧹 مسح الكل</button>
+  </div>
+</header>
+
+<div class="hintbar" id="hintbar">اسحب أي جهاز من الأسفل إلى اللوحة البيضاء، وبعدين اختر «سلك إنترنت» واضغط على جهازين عشان توصّل بينهم.</div>
+
+<main id="boardWrap">
+  <div id="board">
+    <svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="emptyHint">
+      <div class="empty-emoji">🖥️🔀🖨️</div>
+      <div>اللوحة فاضية — اسحب أول جهاز من الأسفل وابدأ شبكتك</div>
+    </div>
+    <!-- devices are added here -->
+  </div>
+</main>
+
+<footer class="palette-wrap">
+  <div class="palette-title">اسحب من هون 👇</div>
+  <div id="palette" class="palette"><!-- tiles injected by app.js --></div>
+  <div class="statusbar">
+    <span id="statDevices">الأجهزة: 0</span>
+    <span id="statLinks">الوصلات: 0</span>
+    <span class="save-note">💾 بيتحفظ تلقائياً على جهازك</span>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
